@@ -1,0 +1,457 @@
+USE sonede_staging;
+GO
+
+IF OBJECT_ID('dbo.STG_Branchement_Region', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Branchement_Region (
+        region                                  NVARCHAR(100) NULL,
+        entreprise                              INT NULL,
+        sonede                                  INT NULL,
+        total                                   INT NULL,
+        annee                                   INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Branchement_Region;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Conso_Secteur_Collectif_Industriel', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Conso_Secteur_Collectif_Industriel (
+        annee                                   INT NULL,
+        secteur                                 NVARCHAR(255) NULL,
+        consommation_m3_par_abonne              FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Conso_Secteur_Collectif_Industriel;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Conso_Domestique_Par_Abonne', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Conso_Domestique_Par_Abonne (
+        designation                             NVARCHAR(255) NULL,
+        y_2002                                  FLOAT NULL,
+        y_2003                                  FLOAT NULL,
+        y_2004                                  FLOAT NULL,
+        y_2005                                  FLOAT NULL,
+        y_2006                                  FLOAT NULL,
+        y_2007                                  FLOAT NULL,
+        y_2008                                  FLOAT NULL,
+        y_2009                                  FLOAT NULL,
+        y_2010                                  FLOAT NULL,
+        y_2011                                  FLOAT NULL,
+        y_2012                                  FLOAT NULL,
+        y_2013                                  FLOAT NULL,
+        y_2014                                  FLOAT NULL,
+        y_2015                                  FLOAT NULL,
+        y_2016                                  FLOAT NULL,
+        y_2017                                  FLOAT NULL,
+        y_2018                                  FLOAT NULL,
+        y_2019                                  FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Conso_Domestique_Par_Abonne;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Conso_Par_Usage', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Conso_Par_Usage (
+        annee                                   INT NULL,
+        usage                                   NVARCHAR(255) NULL,
+        code_district                           INT NULL,
+        domestique_branche                      FLOAT NULL,
+        domestique_non_branche                  FLOAT NULL,
+        commerce                                FLOAT NULL,
+        administration                          FLOAT NULL,
+        municipal                               FLOAT NULL,
+        industrie                               FLOAT NULL,
+        tourisme                                FLOAT NULL,
+        divers                                  FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Conso_Par_Usage;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Desserte_Globale', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Desserte_Globale (
+        annee                                   INT NULL,
+        effectif_population_communal            FLOAT NULL,
+        effectif_population_non_communal        FLOAT NULL,
+        population_communal_desservie_par_sonede FLOAT NULL,
+        population_non_communal_desservie_par_sonede FLOAT NULL,
+        population_non_communal_desservie_par_genie_rurale FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Desserte_Globale;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Conso_Facturee_Secteur', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Conso_Facturee_Secteur (
+        annee                                   INT NULL,
+        secteur                                 NVARCHAR(255) NULL,
+        consommation_facturee_1000_m3           FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Conso_Facturee_Secteur;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Casses_Reparees', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Casses_Reparees (
+        annee                                   INT NULL,
+        adduction_casses_spontannees            INT NULL,
+        adduction_casses_provoquees             INT NULL,
+        distribution_casses_spontannees         INT NULL,
+        distribution_casses_provoquees          INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Casses_Reparees;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Branchements_Global', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Branchements_Global (
+        annee                                   INT NULL,
+        entreprises                             INT NULL,
+        sonede                                  INT NULL,
+        total                                   INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Branchements_Global;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Fuites_Reparees', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Fuites_Reparees (
+        annee                                   INT NULL,
+        adduction                               INT NULL,
+        distribution                            INT NULL,
+        branchement                             INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Fuites_Reparees;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Abonnes_Usage_Trimestre', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Abonnes_Usage_Trimestre (
+        annee_trimestre                         NVARCHAR(255) NULL,
+        domestique_branche                      INT NULL,
+        domestique_non_branche                  INT NULL,
+        commerce                                INT NULL,
+        administration                          INT NULL,
+        municipal                               INT NULL,
+        industrie                               INT NULL,
+        tourisme                                INT NULL,
+        divers                                  INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Abonnes_Usage_Trimestre;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Taux_Branchement_Global', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Taux_Branchement_Global (
+        annee                                   INT NULL,
+        effectif_menages_communal               FLOAT NULL,
+        effectif_menages_non_communal           FLOAT NULL,
+        menages_communal_branche                FLOAT NULL,
+        menages_non_communal_branche            FLOAT NULL,
+        taux_branchement_comm                   FLOAT NULL,
+        taux_branchement_non_comm               FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Taux_Branchement_Global;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Volume_Produit_Source', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Volume_Produit_Source (
+        annee                                   INT NULL,
+        source                                  NVARCHAR(255) NULL,
+        volume_produit_million_m3               FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Volume_Produit_Source;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Exploitation_Souterraine', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Exploitation_Souterraine (
+        annee                                   INT NULL,
+        exploitation_nappes_profondes_mm3       FLOAT NULL,
+        exploitation_nappes_phreatiques_mm3     FLOAT NULL,
+        exploitation_totale_mm3                 FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Exploitation_Souterraine;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_GDA_Eau_Potable', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_GDA_Eau_Potable (
+        gouvernorat                             NVARCHAR(255) NULL,
+        no_ordre                                INT NULL,
+        nom_groupement                          NVARCHAR(255) NULL,
+        nb_familles_beneficiaires               NVARCHAR(100) NULL,
+        nb_branchements_individuels             NVARCHAR(100) NULL,
+        nb_etablissements_publics               NVARCHAR(100) NULL,
+        nb_systemes_arretes                     NVARCHAR(100) NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_GDA_Eau_Potable;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Nappe_Profonde', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Nappe_Profonde (
+        annee                                   INT NULL,
+        delegation                              NVARCHAR(255) NULL,
+        nombre_puits                            INT NULL,
+        ressources_mm3                          FLOAT NULL,
+        exploitation_mm3                        FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Nappe_Profonde;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Nappe_Superficielle', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Nappe_Superficielle (
+        annee                                   INT NULL,
+        nom_nappe                               NVARCHAR(255) NULL,
+        delegation                              NVARCHAR(255) NULL,
+        puits_electricite                       INT NULL,
+        puits_gazoil                            INT NULL,
+        total_equipes                           INT NULL,
+        puits_non_equipes                       INT NULL,
+        nombre_total_puits                      INT NULL,
+        ressources_mm3                          FLOAT NULL,
+        exploitation_mm3                        FLOAT NULL,
+        salinite_g_litre                        NVARCHAR(255) NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Nappe_Superficielle;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Abonnes_Usage', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Abonnes_Usage (
+        district                                NVARCHAR(100) NULL,
+        domestique_branche                      INT NULL,
+        domestique_non_branche                  INT NULL,
+        commerce                                INT NULL,
+        administration                          INT NULL,
+        municipal                               INT NULL,
+        total                                   INT NULL,
+        industrie                               INT NULL,
+        tourisme                                INT NULL,
+        divers                                  INT NULL,
+        annee                                   INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Abonnes_Usage;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Redevances_Fixes', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Redevances_Fixes (
+        libelle                                 NVARCHAR(255) NULL,
+        c_15                                    NVARCHAR(100) NULL,
+        c_20                                    NVARCHAR(100) NULL,
+        c_30                                    NVARCHAR(100) NULL,
+        c_40                                    NVARCHAR(100) NULL,
+        c_60_80                                 NVARCHAR(100) NULL,
+        c_100                                   NVARCHAR(100) NULL,
+        c_150                                   NVARCHAR(100) NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Redevances_Fixes;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Desserte_Gouvernorat', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Desserte_Gouvernorat (
+        annee                                   INT NULL,
+        gouvernorat                             NVARCHAR(255) NULL,
+        type_population                         NVARCHAR(255) NULL,
+        desserte_milliers_habitants             NVARCHAR(100) NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Desserte_Gouvernorat;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Tarif_Eau', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Tarif_Eau (
+        annee                                   INT NULL,
+        tranche_m3_trimestre                    NVARCHAR(255) NULL,
+        tarif_millimes_m3                       INT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Tarif_Eau;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Taux_Branchement_Gouv_Milliers', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Taux_Branchement_Gouv_Milliers (
+        annee                                   INT NULL,
+        gouvernorat                             NVARCHAR(255) NULL,
+        effectif_menages_communal               FLOAT NULL,
+        effectif_menages_non_communal           FLOAT NULL,
+        menages_communal_branches               FLOAT NULL,
+        menages_non_communal_branches           FLOAT NULL,
+        taux_branchement_comm                   FLOAT NULL,
+        taux_branchement_non_comm               NVARCHAR(100) NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Taux_Branchement_Gouv_Milliers;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Taux_Branchement_Gouv', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Taux_Branchement_Gouv (
+        annee                                   INT NULL,
+        gouvernorat                             NVARCHAR(255) NULL,
+        communal                                FLOAT NULL,
+        non_communal                            NVARCHAR(100) NULL,
+        ensemble                                FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Taux_Branchement_Gouv;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Analyses_Bacteriologiques', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Analyses_Bacteriologiques (
+        annee                                   INT NULL,
+        nb_prelevements                         INT NULL,
+        nb_cas_impropres                        INT NULL,
+        pct_cas_impropres                       FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Analyses_Bacteriologiques;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Production_Pole', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Production_Pole (
+        annee                                   INT NULL,
+        pole_production                         NVARCHAR(255) NULL,
+        production_m3                           FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Production_Pole;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Volume_Distribue_Mensuel', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Volume_Distribue_Mensuel (
+        annee                                   INT NULL,
+        mois                                    NVARCHAR(255) NULL,
+        volume_distribue_1000_m3                FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Volume_Distribue_Mensuel;
+END;
+GO
+
+IF OBJECT_ID('dbo.STG_Volume_Mensuel_Gouvernorat', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.STG_Volume_Mensuel_Gouvernorat (
+        annee                                   INT NULL,
+        gouvernorat                             NVARCHAR(255) NULL,
+        janvier                                 FLOAT NULL,
+        fevrier                                 FLOAT NULL,
+        mars                                    FLOAT NULL,
+        avril                                   FLOAT NULL,
+        mai                                     FLOAT NULL,
+        juin                                    FLOAT NULL,
+        juillet                                 FLOAT NULL,
+        aout                                    FLOAT NULL,
+        septembre                               FLOAT NULL,
+        octobre                                 FLOAT NULL,
+        novembre                                FLOAT NULL,
+        decembre                                FLOAT NULL
+    );
+END
+ELSE
+BEGIN
+    TRUNCATE TABLE dbo.STG_Volume_Mensuel_Gouvernorat;
+END;
+GO

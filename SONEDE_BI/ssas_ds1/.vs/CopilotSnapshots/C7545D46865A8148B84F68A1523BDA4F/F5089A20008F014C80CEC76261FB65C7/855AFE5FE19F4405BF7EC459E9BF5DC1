@@ -1,0 +1,1141 @@
+﻿{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "DESKTOP-5K0M792\\MSSQLSERVER04",
+            "database": "sonede_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "desktop-5k0m792\\mssqlserver04;sonede_DW",
+          "Username": "desktop-5k0m792\\smooth",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "vw_DimTemps_Mois",
+        "columns": [
+          {
+            "name": "YearMonthKey",
+            "dataType": "int64",
+            "sourceColumn": "YearMonthKey"
+          },
+          {
+            "name": "annee_key",
+            "dataType": "int64",
+            "sourceColumn": "annee_key"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          },
+          {
+            "name": "trimestre_key",
+            "dataType": "int64",
+            "sourceColumn": "trimestre_key"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "mois_key",
+            "dataType": "int64",
+            "sourceColumn": "mois_key"
+          },
+          {
+            "name": "NumeroMois",
+            "dataType": "int64",
+            "sourceColumn": "NumeroMois"
+          },
+          {
+            "name": "NomMois",
+            "dataType": "string",
+            "sourceColumn": "NomMois"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_vw_DimTemps_Mois = Source{[Schema=\"dbo\",Item=\"vw_DimTemps_Mois\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTemps_Mois"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Temps mensuel",
+            "levels": [
+              {
+                "name": "Annee",
+                "ordinal": 0,
+                "column": "Annee"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              },
+              {
+                "name": "NomMois",
+                "ordinal": 2,
+                "column": "NomMois"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "vw_Fact_Ressources",
+        "columns": [
+          {
+            "name": "ressource_fact_key",
+            "dataType": "int64",
+            "sourceColumn": "ressource_fact_key"
+          },
+          {
+            "name": "annee_key",
+            "dataType": "int64",
+            "sourceColumn": "annee_key"
+          },
+          {
+            "name": "mois_key",
+            "dataType": "int64",
+            "sourceColumn": "mois_key"
+          },
+          {
+            "name": "grain",
+            "dataType": "string",
+            "sourceColumn": "grain"
+          },
+          {
+            "name": "gouvernorat_key",
+            "dataType": "int64",
+            "sourceColumn": "gouvernorat_key"
+          },
+          {
+            "name": "delegation_key",
+            "dataType": "int64",
+            "sourceColumn": "delegation_key"
+          },
+          {
+            "name": "source_key",
+            "dataType": "int64",
+            "sourceColumn": "source_key"
+          },
+          {
+            "name": "pole_key",
+            "dataType": "int64",
+            "sourceColumn": "pole_key"
+          },
+          {
+            "name": "nappe_key",
+            "dataType": "int64",
+            "sourceColumn": "nappe_key"
+          },
+          {
+            "name": "volume_produit_million_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_produit_million_m3"
+          },
+          {
+            "name": "production_m3",
+            "dataType": "double",
+            "sourceColumn": "production_m3"
+          },
+          {
+            "name": "volume_distribue_1000_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_distribue_1000_m3"
+          },
+          {
+            "name": "ressources_mm3",
+            "dataType": "double",
+            "sourceColumn": "ressources_mm3"
+          },
+          {
+            "name": "exploitation_mm3",
+            "dataType": "double",
+            "sourceColumn": "exploitation_mm3"
+          },
+          {
+            "name": "exploitation_nappes_profondes_mm3",
+            "dataType": "double",
+            "sourceColumn": "exploitation_nappes_profondes_mm3"
+          },
+          {
+            "name": "exploitation_nappes_phreatiques_mm3",
+            "dataType": "double",
+            "sourceColumn": "exploitation_nappes_phreatiques_mm3"
+          },
+          {
+            "name": "nombre_puits",
+            "dataType": "int64",
+            "sourceColumn": "nombre_puits"
+          },
+          {
+            "name": "YearMonthKey",
+            "dataType": "int64",
+            "sourceColumn": "YearMonthKey"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Volume Produit",
+            "expression": [
+              "SUM(vw_Fact_Ressources[volume_produit_million_m3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Production Eau Potable",
+            "expression": [
+              "SUM(vw_Fact_Ressources[production_m3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Total Volume Distribue",
+            "expression": [
+              "SUM(vw_Fact_Ressources[volume_distribue_1000_m3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Total Ressources",
+            "expression": [
+              "SUM(vw_Fact_Ressources[ressources_mm3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Total Exploitation",
+            "expression": [
+              "SUM(vw_Fact_Ressources[exploitation_mm3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Exploitation Nappes Profondes",
+            "expression": [
+              "SUM(vw_Fact_Ressources[exploitation_nappes_profondes_mm3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Exploitation Nappes Phreatiques",
+            "expression": [
+              "SUM(vw_Fact_Ressources[exploitation_nappes_phreatiques_mm3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Nombre Total Puits",
+            "expression": [
+              "SUM(vw_Fact_Ressources[nombre_puits])"
+            ],
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_vw_Fact_Ressources = Source{[Schema=\"dbo\",Item=\"vw_Fact_Ressources\"]}[Data]",
+                "in",
+                "    dbo_vw_Fact_Ressources"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_Fact_Usage",
+        "columns": [
+          {
+            "name": "usage_fact_key",
+            "dataType": "int64",
+            "sourceColumn": "usage_fact_key"
+          },
+          {
+            "name": "annee_key",
+            "dataType": "int64",
+            "sourceColumn": "annee_key"
+          },
+          {
+            "name": "trimestre_key",
+            "dataType": "int64",
+            "sourceColumn": "trimestre_key"
+          },
+          {
+            "name": "grain",
+            "dataType": "string",
+            "sourceColumn": "grain"
+          },
+          {
+            "name": "district_key",
+            "dataType": "int64",
+            "sourceColumn": "district_key"
+          },
+          {
+            "name": "gouvernorat_key",
+            "dataType": "int64",
+            "sourceColumn": "gouvernorat_key"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key"
+          },
+          {
+            "name": "usage_key",
+            "dataType": "int64",
+            "sourceColumn": "usage_key"
+          },
+          {
+            "name": "secteur_key",
+            "dataType": "int64",
+            "sourceColumn": "secteur_key"
+          },
+          {
+            "name": "type_population_key",
+            "dataType": "int64",
+            "sourceColumn": "type_population_key"
+          },
+          {
+            "name": "nb_abonnes",
+            "dataType": "int64",
+            "sourceColumn": "nb_abonnes"
+          },
+          {
+            "name": "nb_menages",
+            "dataType": "double",
+            "sourceColumn": "nb_menages"
+          },
+          {
+            "name": "menages_branches",
+            "dataType": "double",
+            "sourceColumn": "menages_branches"
+          },
+          {
+            "name": "taux_branchement",
+            "dataType": "double",
+            "sourceColumn": "taux_branchement"
+          },
+          {
+            "name": "consommation_m3",
+            "dataType": "double",
+            "sourceColumn": "consommation_m3"
+          },
+          {
+            "name": "consommation_facturee_m3",
+            "dataType": "double",
+            "sourceColumn": "consommation_facturee_m3"
+          },
+          {
+            "name": "consommation_m3_par_abonne",
+            "dataType": "double",
+            "sourceColumn": "consommation_m3_par_abonne"
+          },
+          {
+            "name": "branchements_entreprise",
+            "dataType": "int64",
+            "sourceColumn": "branchements_entreprise"
+          },
+          {
+            "name": "branchements_sonede",
+            "dataType": "int64",
+            "sourceColumn": "branchements_sonede"
+          },
+          {
+            "name": "YearQuarterKey",
+            "dataType": "int64",
+            "sourceColumn": "YearQuarterKey"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Abonnes",
+            "expression": [
+              "SUM(vw_Fact_Usage[nb_abonnes])"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Menages",
+            "expression": [
+              "SUM(vw_Fact_Usage[nb_menages])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Menages Branches",
+            "expression": [
+              "SUM(vw_Fact_Usage[menages_branches])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Taux Branchement",
+            "expression": [
+              "DIVIDE(",
+              "    SUM(vw_Fact_Usage[menages_branches]),",
+              "    SUM(vw_Fact_Usage[nb_menages]),",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Consommation Totale",
+            "expression": [
+              "SUM(vw_Fact_Usage[consommation_m3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Consommation Facturee",
+            "expression": [
+              "SUM(vw_Fact_Usage[consommation_facturee_m3])"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Consommation par Abonne",
+            "expression": [
+              "DIVIDE(",
+              "    SUM(vw_Fact_Usage[consommation_m3]),",
+              "    SUM(vw_Fact_Usage[nb_abonnes]),",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Branchements Entreprise",
+            "expression": [
+              "SUM(vw_Fact_Usage[branchements_entreprise])"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Branchements SONEDE",
+            "expression": [
+              "SUM(vw_Fact_Usage[branchements_sonede])"
+            ],
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_vw_Fact_Usage = Source{[Schema=\"dbo\",Item=\"vw_Fact_Usage\"]}[Data]",
+                "in",
+                "    dbo_vw_Fact_Usage"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Annee",
+        "columns": [
+          {
+            "name": "annee_key",
+            "dataType": "int64",
+            "sourceColumn": "annee_key"
+          },
+          {
+            "name": "annee",
+            "dataType": "int64",
+            "sourceColumn": "annee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Annee = Source{[Schema=\"dbo\",Item=\"DIM_Annee\"]}[Data]",
+                "in",
+                "    dbo_DIM_Annee"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_District",
+        "columns": [
+          {
+            "name": "district_key",
+            "dataType": "int64",
+            "sourceColumn": "district_key"
+          },
+          {
+            "name": "code_district",
+            "dataType": "int64",
+            "sourceColumn": "code_district"
+          },
+          {
+            "name": "district",
+            "dataType": "string",
+            "sourceColumn": "district"
+          },
+          {
+            "name": "gouvernorat_key",
+            "dataType": "int64",
+            "sourceColumn": "gouvernorat_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_District = Source{[Schema=\"dbo\",Item=\"DIM_District\"]}[Data]",
+                "in",
+                "    dbo_DIM_District"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geographie District",
+            "levels": [
+              {
+                "name": "gouvernorat_key",
+                "ordinal": 0,
+                "column": "gouvernorat_key"
+              },
+              {
+                "name": "district",
+                "ordinal": 1,
+                "column": "district"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DIM_Delegation",
+        "columns": [
+          {
+            "name": "delegation_key",
+            "dataType": "int64",
+            "sourceColumn": "delegation_key"
+          },
+          {
+            "name": "delegation",
+            "dataType": "string",
+            "sourceColumn": "delegation"
+          },
+          {
+            "name": "gouvernorat_key",
+            "dataType": "int64",
+            "sourceColumn": "gouvernorat_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Delegation = Source{[Schema=\"dbo\",Item=\"DIM_Delegation\"]}[Data]",
+                "in",
+                "    dbo_DIM_Delegation"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geographie Delegation",
+            "levels": [
+              {
+                "name": "gouvernorat_key",
+                "ordinal": 0,
+                "column": "gouvernorat_key"
+              },
+              {
+                "name": "delegation",
+                "ordinal": 1,
+                "column": "delegation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DIM_Gouvernorat",
+        "columns": [
+          {
+            "name": "gouvernorat_key",
+            "dataType": "int64",
+            "sourceColumn": "gouvernorat_key"
+          },
+          {
+            "name": "gouvernorat",
+            "dataType": "string",
+            "sourceColumn": "gouvernorat"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Gouvernorat = Source{[Schema=\"dbo\",Item=\"DIM_Gouvernorat\"]}[Data]",
+                "in",
+                "    dbo_DIM_Gouvernorat"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Mois",
+        "columns": [
+          {
+            "name": "mois_key",
+            "dataType": "int64",
+            "sourceColumn": "mois_key"
+          },
+          {
+            "name": "mois",
+            "dataType": "int64",
+            "sourceColumn": "mois"
+          },
+          {
+            "name": "libelle",
+            "dataType": "string",
+            "sourceColumn": "libelle"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Mois = Source{[Schema=\"dbo\",Item=\"DIM_Mois\"]}[Data]",
+                "in",
+                "    dbo_DIM_Mois"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Nappe",
+        "columns": [
+          {
+            "name": "nappe_key",
+            "dataType": "int64",
+            "sourceColumn": "nappe_key"
+          },
+          {
+            "name": "nom_nappe",
+            "dataType": "string",
+            "sourceColumn": "nom_nappe"
+          },
+          {
+            "name": "type_nappe",
+            "dataType": "string",
+            "sourceColumn": "type_nappe"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Nappe = Source{[Schema=\"dbo\",Item=\"DIM_Nappe\"]}[Data]",
+                "in",
+                "    dbo_DIM_Nappe"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Pole_Production",
+        "columns": [
+          {
+            "name": "pole_key",
+            "dataType": "int64",
+            "sourceColumn": "pole_key"
+          },
+          {
+            "name": "pole_production",
+            "dataType": "string",
+            "sourceColumn": "pole_production"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Pole_Production = Source{[Schema=\"dbo\",Item=\"DIM_Pole_Production\"]}[Data]",
+                "in",
+                "    dbo_DIM_Pole_Production"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Region",
+        "columns": [
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Region = Source{[Schema=\"dbo\",Item=\"DIM_Region\"]}[Data]",
+                "in",
+                "    dbo_DIM_Region"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Secteur",
+        "columns": [
+          {
+            "name": "secteur_key",
+            "dataType": "int64",
+            "sourceColumn": "secteur_key"
+          },
+          {
+            "name": "secteur",
+            "dataType": "string",
+            "sourceColumn": "secteur"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Secteur = Source{[Schema=\"dbo\",Item=\"DIM_Secteur\"]}[Data]",
+                "in",
+                "    dbo_DIM_Secteur"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Source",
+        "columns": [
+          {
+            "name": "source_key",
+            "dataType": "int64",
+            "sourceColumn": "source_key"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "sourceColumn": "source"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Source = Source{[Schema=\"dbo\",Item=\"DIM_Source\"]}[Data]",
+                "in",
+                "    dbo_DIM_Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Trimestre",
+        "columns": [
+          {
+            "name": "trimestre_key",
+            "dataType": "int64",
+            "sourceColumn": "trimestre_key"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "int64",
+            "sourceColumn": "trimestre"
+          },
+          {
+            "name": "libelle",
+            "dataType": "string",
+            "sourceColumn": "libelle"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Trimestre = Source{[Schema=\"dbo\",Item=\"DIM_Trimestre\"]}[Data]",
+                "in",
+                "    dbo_DIM_Trimestre"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Type_Population",
+        "columns": [
+          {
+            "name": "type_population_key",
+            "dataType": "int64",
+            "sourceColumn": "type_population_key"
+          },
+          {
+            "name": "type_population",
+            "dataType": "string",
+            "sourceColumn": "type_population"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Type_Population = Source{[Schema=\"dbo\",Item=\"DIM_Type_Population\"]}[Data]",
+                "in",
+                "    dbo_DIM_Type_Population"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_Usage",
+        "columns": [
+          {
+            "name": "usage_key",
+            "dataType": "int64",
+            "sourceColumn": "usage_key"
+          },
+          {
+            "name": "code_usage",
+            "dataType": "string",
+            "sourceColumn": "code_usage"
+          },
+          {
+            "name": "libelle_usage",
+            "dataType": "string",
+            "sourceColumn": "libelle_usage"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_DIM_Usage = Source{[Schema=\"dbo\",Item=\"DIM_Usage\"]}[Data]",
+                "in",
+                "    dbo_DIM_Usage"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimTemps_Trimestre",
+        "columns": [
+          {
+            "name": "YearQuarterKey",
+            "dataType": "int64",
+            "sourceColumn": "YearQuarterKey"
+          },
+          {
+            "name": "annee_key",
+            "dataType": "int64",
+            "sourceColumn": "annee_key"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          },
+          {
+            "name": "trimestre_key",
+            "dataType": "int64",
+            "sourceColumn": "trimestre_key"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-5K0M792\\MSSQLSERVER04;sonede_DW\",",
+                "    dbo_vw_DimTemps_Trimestre = Source{[Schema=\"dbo\",Item=\"vw_DimTemps_Trimestre\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTemps_Trimestre"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "temps1",
+            "levels": [
+              {
+                "name": "Annee",
+                "ordinal": 0,
+                "column": "Annee"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e46ea46e-859e-4972-90b8-fb45acfffd16",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "YearMonthKey",
+        "toTable": "vw_DimTemps_Mois",
+        "toColumn": "YearMonthKey"
+      },
+      {
+        "name": "414e5f85-aecf-484c-bda7-436a77af9677",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "YearQuarterKey",
+        "toTable": "vw_DimTemps_Trimestre",
+        "toColumn": "YearQuarterKey"
+      },
+      {
+        "name": "c7646641-4648-4a80-9128-8e8564537fbc",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "annee_key",
+        "toTable": "DIM_Annee",
+        "toColumn": "annee_key"
+      },
+      {
+        "name": "113470e0-9858-4a0f-8201-82a17f26b963",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "gouvernorat_key",
+        "toTable": "DIM_Gouvernorat",
+        "toColumn": "gouvernorat_key"
+      },
+      {
+        "name": "c8a9ea45-cc90-4380-9c6d-fc6a8f835c0b",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "district_key",
+        "toTable": "DIM_District",
+        "toColumn": "district_key"
+      },
+      {
+        "name": "d3e61659-5bfd-4118-ae20-0c86d31de694",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "type_population_key",
+        "toTable": "DIM_Type_Population",
+        "toColumn": "type_population_key"
+      },
+      {
+        "name": "3cf84579-09ba-4b43-a9e2-c0cfda13a239",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "region_key",
+        "toTable": "DIM_Region",
+        "toColumn": "region_key"
+      },
+      {
+        "name": "aa09d522-56d0-4f66-923f-a3d9b5c481c7",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "trimestre_key",
+        "toTable": "DIM_Trimestre",
+        "toColumn": "trimestre_key"
+      },
+      {
+        "name": "2d9aab14-4464-4aa4-bf74-cfc99ed548e9",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "secteur_key",
+        "toTable": "DIM_Secteur",
+        "toColumn": "secteur_key"
+      },
+      {
+        "name": "e735d328-b596-44b7-b0ed-4e3dd0a23e0e",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "annee_key",
+        "toTable": "DIM_Annee",
+        "toColumn": "annee_key"
+      },
+      {
+        "name": "8e3a7c4d-a61a-44fb-a973-ff623bf15a02",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "mois_key",
+        "toTable": "DIM_Mois",
+        "toColumn": "mois_key"
+      },
+      {
+        "name": "d7918733-35ce-4040-92fe-baa8cc3c5ba9",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "source_key",
+        "toTable": "DIM_Source",
+        "toColumn": "source_key"
+      },
+      {
+        "name": "ce00ae12-b4a1-4a9b-92e7-0b76a11a0bc8",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "pole_key",
+        "toTable": "DIM_Pole_Production",
+        "toColumn": "pole_key"
+      },
+      {
+        "name": "33d1ea91-15bf-46e7-8f7b-a3ae9756fd20",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "nappe_key",
+        "toTable": "DIM_Nappe",
+        "toColumn": "nappe_key"
+      },
+      {
+        "name": "72ac1299-15c9-49e2-bd5c-22b26c272131",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "delegation_key",
+        "toTable": "DIM_Delegation",
+        "toColumn": "delegation_key"
+      },
+      {
+        "name": "16f52976-28b7-4b54-a205-4756628eaa36",
+        "fromTable": "vw_Fact_Ressources",
+        "fromColumn": "gouvernorat_key",
+        "toTable": "DIM_Gouvernorat",
+        "toColumn": "gouvernorat_key"
+      },
+      {
+        "name": "cb26dcc5-8e09-4546-91bc-0c051db61c5c",
+        "fromTable": "vw_Fact_Usage",
+        "fromColumn": "usage_key",
+        "toTable": "DIM_Usage",
+        "toColumn": "usage_key",
+        "crossFilteringBehavior": "bothDirections"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

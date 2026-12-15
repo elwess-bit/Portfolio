@@ -1,0 +1,8 @@
+C:\ds_tb&scoring\ssas_ds1\bin\Model.asdatabase
+C:\ds_tb&scoring\ssas_ds1\bin\Model.deploymenttargets
+C:\ds_tb&scoring\ssas_ds1\bin\Model.deploymentoptions
+C:\ds_tb&scoring\ssas_ds1\obj\Development\ssas_ds1.smproj.AssemblyReference.cache
+C:\ds_tb&scoring\ssas_ds1\obj\Development\ssas_ds1.smproj.CoreCompileInputs.cache
+C:\ds_tb&scoring\ssas_ds1\obj\Development\Model.asdatabase
+C:\ds_tb&scoring\ssas_ds1\obj\Development\Model.deploymentoptions
+C:\ds_tb&scoring\ssas_ds1\obj\Development\Model.deploymenttargets

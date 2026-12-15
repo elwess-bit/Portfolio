@@ -1,0 +1,266 @@
+IF DB_ID('sonede_DW') IS NULL CREATE DATABASE sonede_DW;
+USE sonede_DW;
+
+-- DROP FACTS
+IF OBJECT_ID('dbo.FACT_Usage_Abonnes','U') IS NOT NULL DROP TABLE dbo.FACT_Usage_Abonnes;
+IF OBJECT_ID('dbo.FACT_Ressources_Production','U') IS NOT NULL DROP TABLE dbo.FACT_Ressources_Production;
+
+-- DROP DIMENSIONS
+IF OBJECT_ID('dbo.DIM_District','U') IS NOT NULL DROP TABLE dbo.DIM_District;
+IF OBJECT_ID('dbo.DIM_Delegation','U') IS NOT NULL DROP TABLE dbo.DIM_Delegation;
+IF OBJECT_ID('dbo.DIM_Gouvernorat','U') IS NOT NULL DROP TABLE dbo.DIM_Gouvernorat;
+IF OBJECT_ID('dbo.DIM_Region','U') IS NOT NULL DROP TABLE dbo.DIM_Region;
+IF OBJECT_ID('dbo.DIM_Usage','U') IS NOT NULL DROP TABLE dbo.DIM_Usage;
+IF OBJECT_ID('dbo.DIM_Secteur','U') IS NOT NULL DROP TABLE dbo.DIM_Secteur;
+IF OBJECT_ID('dbo.DIM_Type_Population','U') IS NOT NULL DROP TABLE dbo.DIM_Type_Population;
+IF OBJECT_ID('dbo.DIM_Source','U') IS NOT NULL DROP TABLE dbo.DIM_Source;
+IF OBJECT_ID('dbo.DIM_Pole_Production','U') IS NOT NULL DROP TABLE dbo.DIM_Pole_Production;
+IF OBJECT_ID('dbo.DIM_Nappe','U') IS NOT NULL DROP TABLE dbo.DIM_Nappe;
+IF OBJECT_ID('dbo.DIM_Trimestre','U') IS NOT NULL DROP TABLE dbo.DIM_Trimestre;
+IF OBJECT_ID('dbo.DIM_Mois','U') IS NOT NULL DROP TABLE dbo.DIM_Mois;
+IF OBJECT_ID('dbo.DIM_Annee','U') IS NOT NULL DROP TABLE dbo.DIM_Annee;
+
+-- CREATE DIMENSIONS
+CREATE TABLE dbo.DIM_Annee (
+    annee_key INT IDENTITY(1,1) NOT NULL,
+    annee     INT NOT NULL,
+    CONSTRAINT PK_DIM_Annee PRIMARY KEY CLUSTERED (annee_key),
+    CONSTRAINT UQ_DIM_Annee UNIQUE (annee)
+);
+
+CREATE TABLE dbo.DIM_Trimestre (
+    trimestre_key INT IDENTITY(1,1) NOT NULL,
+    trimestre     INT NOT NULL,
+    libelle       NVARCHAR(20) NOT NULL,
+    CONSTRAINT PK_DIM_Trimestre PRIMARY KEY CLUSTERED (trimestre_key),
+    CONSTRAINT UQ_DIM_Trimestre UNIQUE (trimestre)
+);
+
+CREATE TABLE dbo.DIM_Mois (
+    mois_key INT IDENTITY(1,1) NOT NULL,
+    mois     INT NOT NULL,
+    libelle  NVARCHAR(20) NOT NULL,
+    CONSTRAINT PK_DIM_Mois PRIMARY KEY CLUSTERED (mois_key),
+    CONSTRAINT UQ_DIM_Mois UNIQUE (mois)
+);
+
+CREATE TABLE dbo.DIM_Gouvernorat (
+    gouvernorat_key INT IDENTITY(1,1) NOT NULL,
+    gouvernorat     NVARCHAR(255) NOT NULL,
+    CONSTRAINT PK_DIM_Gouvernorat PRIMARY KEY CLUSTERED (gouvernorat_key),
+    CONSTRAINT UQ_DIM_Gouvernorat UNIQUE (gouvernorat)
+);
+
+CREATE TABLE dbo.DIM_District (
+    district_key    INT IDENTITY(1,1) NOT NULL,
+    code_district   INT NULL,
+    district        NVARCHAR(100) NULL,
+    gouvernorat_key INT NULL,
+    CONSTRAINT PK_DIM_District PRIMARY KEY CLUSTERED (district_key),
+    CONSTRAINT FK_DIM_District_Gouv FOREIGN KEY (gouvernorat_key) REFERENCES dbo.DIM_Gouvernorat(gouvernorat_key)
+);
+
+CREATE TABLE dbo.DIM_Delegation (
+    delegation_key  INT IDENTITY(1,1) NOT NULL,
+    delegation      NVARCHAR(255) NOT NULL,
+    gouvernorat_key INT NULL,
+    CONSTRAINT PK_DIM_Delegation PRIMARY KEY CLUSTERED (delegation_key),
+    CONSTRAINT FK_DIM_Delegation_Gouv FOREIGN KEY (gouvernorat_key) REFERENCES dbo.DIM_Gouvernorat(gouvernorat_key)
+);
+
+CREATE TABLE dbo.DIM_Region (
+    region_key INT IDENTITY(1,1) NOT NULL,
+    region     NVARCHAR(100) NOT NULL,
+    CONSTRAINT PK_DIM_Region PRIMARY KEY CLUSTERED (region_key),
+    CONSTRAINT UQ_DIM_Region UNIQUE (region)
+);
+
+CREATE TABLE dbo.DIM_Usage (
+    usage_key     INT IDENTITY(1,1) NOT NULL,
+    code_usage    NVARCHAR(50) NOT NULL,
+    libelle_usage NVARCHAR(255) NULL,
+    CONSTRAINT PK_DIM_Usage PRIMARY KEY CLUSTERED (usage_key),
+    CONSTRAINT UQ_DIM_Usage UNIQUE (code_usage)
+);
+
+CREATE TABLE dbo.DIM_Secteur (
+    secteur_key INT IDENTITY(1,1) NOT NULL,
+    secteur     NVARCHAR(255) NOT NULL,
+    CONSTRAINT PK_DIM_Secteur PRIMARY KEY CLUSTERED (secteur_key),
+    CONSTRAINT UQ_DIM_Secteur UNIQUE (secteur)
+);
+
+CREATE TABLE dbo.DIM_Type_Population (
+    type_population_key INT IDENTITY(1,1) NOT NULL,
+    type_population     NVARCHAR(255) NOT NULL,
+    CONSTRAINT PK_DIM_Type_Population PRIMARY KEY CLUSTERED (type_population_key),
+    CONSTRAINT UQ_DIM_Type_Population UNIQUE (type_population)
+);
+
+CREATE TABLE dbo.DIM_Source (
+    source_key INT IDENTITY(1,1) NOT NULL,
+    source     NVARCHAR(255) NOT NULL,
+    CONSTRAINT PK_DIM_Source PRIMARY KEY CLUSTERED (source_key),
+    CONSTRAINT UQ_DIM_Source UNIQUE (source)
+);
+
+CREATE TABLE dbo.DIM_Pole_Production (
+    pole_key        INT IDENTITY(1,1) NOT NULL,
+    pole_production NVARCHAR(255) NOT NULL,
+    CONSTRAINT PK_DIM_Pole_Production PRIMARY KEY CLUSTERED (pole_key),
+    CONSTRAINT UQ_DIM_Pole_Production UNIQUE (pole_production)
+);
+
+CREATE TABLE dbo.DIM_Nappe (
+    nappe_key  INT IDENTITY(1,1) NOT NULL,
+    nom_nappe  NVARCHAR(255) NOT NULL,
+    type_nappe NVARCHAR(50)  NOT NULL,
+    CONSTRAINT PK_DIM_Nappe PRIMARY KEY CLUSTERED (nappe_key),
+    CONSTRAINT UQ_DIM_Nappe UNIQUE (nom_nappe, type_nappe)
+);
+
+-- CREATE FACTS
+CREATE TABLE dbo.FACT_Usage_Abonnes (
+    usage_fact_key            BIGINT IDENTITY(1,1) NOT NULL,
+    annee_key                 INT NOT NULL,
+    trimestre_key             INT NOT NULL CONSTRAINT DF_FUA_Trimestre DEFAULT -1,
+    grain                     NVARCHAR(20) NOT NULL CONSTRAINT DF_FUA_Grain DEFAULT 'ANNEE',
+    district_key              INT NOT NULL CONSTRAINT DF_FUA_District DEFAULT -1,
+    gouvernorat_key           INT NOT NULL CONSTRAINT DF_FUA_Gouv DEFAULT -1,
+    region_key                INT NOT NULL CONSTRAINT DF_FUA_Region DEFAULT -1,
+    usage_key                 INT NOT NULL,
+    secteur_key               INT NOT NULL CONSTRAINT DF_FUA_Secteur DEFAULT -1,
+    type_population_key       INT NOT NULL CONSTRAINT DF_FUA_TypePop DEFAULT -1,
+    nb_abonnes                INT   NULL,
+    nb_menages                FLOAT NULL,
+    menages_branches          FLOAT NULL,
+    taux_branchement          FLOAT NULL,
+    consommation_m3           FLOAT NULL,
+    consommation_facturee_m3  FLOAT NULL,
+    consommation_m3_par_abonne FLOAT NULL,
+    branchements_entreprise   INT   NULL,
+    branchements_sonede       INT   NULL,
+    CONSTRAINT PK_FACT_Usage_Abonnes PRIMARY KEY CLUSTERED (usage_fact_key),
+    CONSTRAINT CHK_FUA_Grain CHECK (grain IN ('ANNEE','TRIMESTRE','MOIS')),
+    CONSTRAINT FK_FUA_Annee      FOREIGN KEY (annee_key)           REFERENCES dbo.DIM_Annee(annee_key),
+    CONSTRAINT FK_FUA_Trimestre  FOREIGN KEY (trimestre_key)       REFERENCES dbo.DIM_Trimestre(trimestre_key),
+    CONSTRAINT FK_FUA_District   FOREIGN KEY (district_key)        REFERENCES dbo.DIM_District(district_key),
+    CONSTRAINT FK_FUA_Gouv       FOREIGN KEY (gouvernorat_key)     REFERENCES dbo.DIM_Gouvernorat(gouvernorat_key),
+    CONSTRAINT FK_FUA_Region     FOREIGN KEY (region_key)          REFERENCES dbo.DIM_Region(region_key),
+    CONSTRAINT FK_FUA_Usage      FOREIGN KEY (usage_key)           REFERENCES dbo.DIM_Usage(usage_key),
+    CONSTRAINT FK_FUA_Secteur    FOREIGN KEY (secteur_key)         REFERENCES dbo.DIM_Secteur(secteur_key),
+    CONSTRAINT FK_FUA_TypePop    FOREIGN KEY (type_population_key) REFERENCES dbo.DIM_Type_Population(type_population_key)
+);
+
+CREATE TABLE dbo.FACT_Ressources_Production (
+    ressource_fact_key                   BIGINT IDENTITY(1,1) NOT NULL,
+    annee_key                            INT NOT NULL,
+    mois_key                             INT NOT NULL CONSTRAINT DF_FRP_Mois DEFAULT -1,
+    grain                                NVARCHAR(20) NOT NULL CONSTRAINT DF_FRP_Grain DEFAULT 'ANNEE',
+    gouvernorat_key                      INT NOT NULL CONSTRAINT DF_FRP_Gouv DEFAULT -1,
+    delegation_key                       INT NOT NULL CONSTRAINT DF_FRP_Deleg DEFAULT -1,
+    source_key                           INT NOT NULL CONSTRAINT DF_FRP_Source DEFAULT -1,
+    pole_key                             INT NOT NULL CONSTRAINT DF_FRP_Pole DEFAULT -1,
+    nappe_key                            INT NOT NULL CONSTRAINT DF_FRP_Nappe DEFAULT -1,
+    volume_produit_million_m3            FLOAT NULL,
+    production_m3                        FLOAT NULL,
+    volume_distribue_1000_m3             FLOAT NULL,
+    ressources_mm3                       FLOAT NULL,
+    exploitation_mm3                     FLOAT NULL,
+    exploitation_nappes_profondes_mm3    FLOAT NULL,
+    exploitation_nappes_phreatiques_mm3  FLOAT NULL,
+    nombre_puits                         INT   NULL,
+    CONSTRAINT PK_FACT_Ressources_Production PRIMARY KEY CLUSTERED (ressource_fact_key),
+    CONSTRAINT CHK_FRP_Grain CHECK (grain IN ('ANNEE','TRIMESTRE','MOIS')),
+    CONSTRAINT FK_FRP_Annee   FOREIGN KEY (annee_key)        REFERENCES dbo.DIM_Annee(annee_key),
+    CONSTRAINT FK_FRP_Mois    FOREIGN KEY (mois_key)         REFERENCES dbo.DIM_Mois(mois_key),
+    CONSTRAINT FK_FRP_Gouv    FOREIGN KEY (gouvernorat_key)  REFERENCES dbo.DIM_Gouvernorat(gouvernorat_key),
+    CONSTRAINT FK_FRP_Deleg   FOREIGN KEY (delegation_key)   REFERENCES dbo.DIM_Delegation(delegation_key),
+    CONSTRAINT FK_FRP_Source  FOREIGN KEY (source_key)       REFERENCES dbo.DIM_Source(source_key),
+    CONSTRAINT FK_FRP_Pole    FOREIGN KEY (pole_key)         REFERENCES dbo.DIM_Pole_Production(pole_key),
+    CONSTRAINT FK_FRP_Nappe   FOREIGN KEY (nappe_key)        REFERENCES dbo.DIM_Nappe(nappe_key)
+);
+
+-- INDEXES
+CREATE INDEX IX_FUA_Annee_Usage ON dbo.FACT_Usage_Abonnes(annee_key, usage_key);
+CREATE INDEX IX_FUA_Gouv        ON dbo.FACT_Usage_Abonnes(gouvernorat_key);
+CREATE INDEX IX_FUA_District    ON dbo.FACT_Usage_Abonnes(district_key);
+CREATE INDEX IX_FUA_Trimestre   ON dbo.FACT_Usage_Abonnes(trimestre_key);
+CREATE INDEX IX_FUA_Grain       ON dbo.FACT_Usage_Abonnes(grain);
+
+CREATE INDEX IX_FRP_Annee_Mois  ON dbo.FACT_Ressources_Production(annee_key, mois_key);
+CREATE INDEX IX_FRP_Gouv        ON dbo.FACT_Ressources_Production(gouvernorat_key);
+CREATE INDEX IX_FRP_Source      ON dbo.FACT_Ressources_Production(source_key);
+CREATE INDEX IX_FRP_Pole        ON dbo.FACT_Ressources_Production(pole_key);
+CREATE INDEX IX_FRP_Nappe       ON dbo.FACT_Ressources_Production(nappe_key);
+CREATE INDEX IX_FRP_Grain       ON dbo.FACT_Ressources_Production(grain);
+
+-- SEED REFERENCE DATA
+INSERT INTO dbo.DIM_Annee (annee) VALUES
+(2002),(2003),(2004),(2005),(2006),(2007),(2008),(2009),(2010),
+(2011),(2012),(2013),(2014),(2015),(2016),(2017),(2018),(2019),
+(2020),(2021),(2022),(2023),(2024);
+
+INSERT INTO dbo.DIM_Trimestre (trimestre, libelle) VALUES
+(1,'T1'),(2,'T2'),(3,'T3'),(4,'T4');
+
+INSERT INTO dbo.DIM_Mois (mois, libelle) VALUES
+(1,'Janvier'),(2,'Février'),(3,'Mars'),(4,'Avril'),
+(5,'Mai'),(6,'Juin'),(7,'Juillet'),(8,'Août'),
+(9,'Septembre'),(10,'Octobre'),(11,'Novembre'),(12,'Décembre');
+
+INSERT INTO dbo.DIM_Usage (code_usage, libelle_usage) VALUES
+('DOM_BRANCHE',    'Domestique branché'),
+('DOM_NON_BRANCHE','Domestique non branché'),
+('COMMERCE',       'Commerce'),
+('ADMINISTRATION', 'Administration'),
+('MUNICIPAL',      'Municipal'),
+('INDUSTRIE',      'Industrie'),
+('TOURISME',       'Tourisme'),
+('DIVERS',         'Divers');
+
+INSERT INTO dbo.DIM_Type_Population (type_population) VALUES
+('Communal'),('Non Communal');
+SET IDENTITY_INSERT dbo.DIM_Trimestre ON;
+INSERT INTO dbo.DIM_Trimestre (trimestre_key, trimestre, libelle) VALUES (-1, -1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Trimestre OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Mois ON;
+INSERT INTO dbo.DIM_Mois (mois_key, mois, libelle) VALUES (-1, -1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Mois OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Gouvernorat ON;
+INSERT INTO dbo.DIM_Gouvernorat (gouvernorat_key, gouvernorat) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Gouvernorat OFF;
+
+SET IDENTITY_INSERT dbo.DIM_District ON;
+INSERT INTO dbo.DIM_District (district_key, code_district, district, gouvernorat_key) VALUES (-1, NULL, N'N/A', -1);
+SET IDENTITY_INSERT dbo.DIM_District OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Delegation ON;
+INSERT INTO dbo.DIM_Delegation (delegation_key, delegation, gouvernorat_key) VALUES (-1, N'N/A', -1);
+SET IDENTITY_INSERT dbo.DIM_Delegation OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Region ON;
+INSERT INTO dbo.DIM_Region (region_key, region) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Region OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Secteur ON;
+INSERT INTO dbo.DIM_Secteur (secteur_key, secteur) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Secteur OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Type_Population ON;
+INSERT INTO dbo.DIM_Type_Population (type_population_key, type_population) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Type_Population OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Source ON;
+INSERT INTO dbo.DIM_Source (source_key, source) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Source OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Pole_Production ON;
+INSERT INTO dbo.DIM_Pole_Production (pole_key, pole_production) VALUES (-1, N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Pole_Production OFF;
+
+SET IDENTITY_INSERT dbo.DIM_Nappe ON;
+INSERT INTO dbo.DIM_Nappe (nappe_key, nom_nappe, type_nappe) VALUES (-1, N'N/A', N'N/A');
+SET IDENTITY_INSERT dbo.DIM_Nappe OFF;
