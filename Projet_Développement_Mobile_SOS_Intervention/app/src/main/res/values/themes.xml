@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.DS2" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/bleu_nuit</item>
+        <item name="colorPrimaryDark">@color/bleu_nuit</item>
+        <item name="colorAccent">@color/orange</item>
+        <item name="android:statusBarColor">@color/bleu_nuit</item>
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="colorSwitchThumbNormal">@color/gris_texte</item>
+        <item name="colorControlActivated">@color/orange</item>
+    </style>
+</resources>

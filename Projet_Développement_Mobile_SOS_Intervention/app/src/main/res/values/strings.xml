@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SOS Intervention</string>
+    <string name="afficher_uniquement_disponibles">Afficher uniquement les disponibles</string>
+    <string name="icone_specialite">Icône de la spécialité</string>
+    <string name="pastille_disponibilite">Indicateur de disponibilité</string>
+    <string name="sous_titre_app">Trouvez un expert en urgence, près de chez vous</string>
+    <string name="disponible">Disponible</string>
+    <string name="indisponible">Indisponible</string>
+</resources>
