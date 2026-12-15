@@ -114,8 +114,3 @@ app/src/main/
 \---
 
 \---
-
-## 📄 Contexte académique
-
-Projet réalisé dans le cadre du cours de **Programmation Mobile** (3ème BI – FSEGT), mini-projet DS 1 : « Douane Temporelle ». Les fonctionnalités non demandées dans l'énoncé étaient libres ; elles peuvent être listées ci-dessous.
-
