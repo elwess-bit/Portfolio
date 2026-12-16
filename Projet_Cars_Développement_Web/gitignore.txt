@@ -1,0 +1,17 @@
+# Archives et gros binaires
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.exe
+*.msi
+*.iso
+*.dmg
+
+# Dossiers de build / dépendances
+node_modules/
+build/
+dist/
+bin/
+obj/
