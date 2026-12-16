@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0b090a 0%, #1a1a1a 100%);
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+
+header {
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #c1121f;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 1400px;
+    margin: 0 auto;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+#logo2 {
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+#logo2:hover {
+    transform: scale(1.1);
+}
+
+#gang {
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+#gang:hover {
+    transform: scale(1.1);
+}
+
+#as1 {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(22, 26, 29, 0.9);
+    padding: 15px 10px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+#as1 div {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#as1 a {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+#as1 a:hover {
+    transform: scale(1.2) translateY(-5px);
+}
+
+#as1 img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #c1121f;
+    transition: all 0.3s ease;
+}
+
+#as1 img:hover {
+    border-color: #e09f3e;
+    box-shadow: 0 0 15px #c1121f;
+}
+
+#LogIn {
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #f5f3f4;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px #c1121f;
+    transition: transform 0.3s ease;
+    filter: grayscale(0%) brightness(1.2);
+}
+#LogIn:hover {
+    filter: grayscale(0%) brightness(1.2);
+    transform: scale(1.1);
+}
+
+#login {
+    display: block;
+    background: rgba(22, 26, 29, 0.95);
+    padding: 30px;
+    border-radius: 20px 20px 20px 20px;
+    border: solid 2px #c1121f;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 700px;
+    height: 100%;
+    margin-top: 150px; 
+    margin-bottom: 150px; 
+}
+
+#GG {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    filter: grayscale(100%) brightness(0.8);
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    width: 100%;
+    background-color: black;
+    
+}
+
+#GG img {
+    width: 550px;
+    height: 150px;
+    transition: transform 0.3s ease;
+}
+img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+label {
+    color: #adb5bd;
+    font-size: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-top: 20px;
+}
+
+input[type="text"] , input[type="password"]{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    font-style: italic;
+    transition: all 0.5s ease;
+}
+
+input[type="email"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+    filter: grayscale(0%) brightness(1.2);
+}
+
+input[type="password"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+    filter: grayscale(0%) brightness(1.2);
+}
+
+#loginnow {
+    width: 100%;
+    padding: 18px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #c1121f, #8a0f1a);
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    border: none;
+    border-radius: 60px;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(193, 18, 31, 0.4);
+    border: 2px solid transparent;
+}
+
+#loginnow:hover {
+    background: linear-gradient(135deg, #8a0f1a, #c1121f);
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(193, 18, 31, 0.6);
+    border-color: #e09f3e;
+}

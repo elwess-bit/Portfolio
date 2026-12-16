@@ -1,0 +1,745 @@
+body
+{
+    background-color:  rgb(5, 45, 71);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header
+{
+    height: 100px;
+    width: 100%;
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    margin-top: 10px;
+    justify-content: space-between;
+}
+
+#logo2
+{
+    margin-top: 20px;
+    margin-left: 10px;
+    float: left;
+    position: fixed;
+    display: block;
+    width: 80px;
+    border-radius: 10px 10px 10px;
+    transition: transform 0.3s ease;
+}
+
+#logo2:hover
+{
+    transform: scale(1.1);
+}
+
+#gang
+{
+    margin-top: 30px;
+    margin-left: 10px;
+    border-radius: 10px 10px 10px;
+    margin-bottom: 100px;
+    margin-right: 20px;
+    float: right;
+    width: 250px;
+    transition: transform 0.3s ease;
+}
+
+#gang:hover
+{
+    transform: scale(1.1);
+    
+}
+
+nav
+{
+    width: 100%;
+    height: 100px;
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    text-align: center;
+
+}
+
+.an
+{
+    display: inline-block;
+    width: 150px;
+    padding: 18px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #194056, #8a0f1a);
+    color: white;
+    font-size: 1rem;
+    font-weight: 100;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 60px;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(193, 18, 31, 0.4);
+    border: 2px solid transparent;
+}
+
+.an:hover
+{
+    background: linear-gradient(135deg, #8a0f1a, #c1121f);
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(193, 18, 31, 0.6);
+    border-color: #e09f3e;
+}
+
+#tags
+{
+    border-style: hidden;
+    margin-left: 150px;
+    width: 800px;
+    height: 50px;
+    display: inline-block;
+    margin-top: 20px;
+    justify-content: space-between;
+}
+
+#sect1
+{
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    margin-top: 10px;
+    height: 500px;
+    margin-left: 100px;
+    justify-content: space-between;
+}
+
+#as1
+{
+    height: 100%;
+    margin-top: 10px;
+    width: 90px;
+    border-style: hidden;
+    border-radius: 30px 30px 30px;
+    background-color: rgb(25, 64, 86);
+    position: fixed;
+}
+
+#insta
+{
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    border-radius: 30px 30px 30px;
+    margin-top: 20px;
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+}
+#insta:hover
+{
+    transform: scale(1.1);
+}
+
+
+#face
+{
+    display: inline-block;
+    border-radius: 30px 30px 30px;
+    width: 60px;
+    height: 60px;
+    margin-top: 20px;
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+}
+
+#face:hover
+{
+    transform: scale(1.1);
+}
+
+#mess
+{
+    display: inline-block;
+    width: 60px;
+    border-radius: 30px 30px 30px;
+    height: 60px;
+    margin-top: 20px;
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+}
+
+#mess:hover
+{
+    transform: scale(1.1);
+}
+#X
+{
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    margin-top: 20px;
+    margin-left: 15px;
+    border-radius: 30px 30px 30px;
+    transition: transform 0.3s ease;
+}
+
+#X:hover
+{
+    transform: scale(1.1);
+}
+
+#homephoto
+{
+    float: right;
+    margin-right: -280px;
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    height: 100%;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#homephoto:hover
+{
+    margin-left: 5px;
+}
+
+#phomep
+{
+    color: white;
+    display: inline-block;
+    position: absolute;
+    margin-left: 20px;
+    margin-top: 50px;
+    font-family: Didone ;
+    font-size: 100px;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#phomep:hover
+{
+    background-color: rgb(5, 45, 71);
+}
+
+#sect2
+{
+    margin-left: 100px;
+    margin-top: 10px;
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    height: 500px;
+}
+
+#merc
+{
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    height: 400px;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#GangsterGang
+{
+    margin-right: 500px;
+    margin-top: 120px;
+    height: 150px;
+    width: 60px;
+    float: right;
+    border-radius: 10px 10px 10px;
+    background-color: orange;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#GangsterGang2
+{
+    display: inline-block;
+    margin-top: 40px;
+    margin-left: 30px;
+    border-radius: 10px 10px 10px;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#GangsterGang2:hover
+{
+    transform: scale(1.1);
+}
+
+#p2
+{
+    color: darkgray;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 40px;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+    width: 1150px;
+    margin: auto;
+}
+
+#p2:hover
+{
+    background-color: rgb(5, 45, 71);
+}
+
+#foot1
+{
+    margin-top: -30px;
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    height: 600px;
+    margin-left: 100px;
+}
+
+#p3
+{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 40px;
+    text-align: center;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+    border-radius: 30px 30px 30px;
+    margin-top: 40px;
+}
+
+#p3:hover
+{
+    background-color: rgb(5, 45, 71);
+}
+
+#p4
+{
+    color: #800020;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    margin-left: 20px;
+    display: inline;
+}
+
+#p5
+{
+    color: #800020;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    margin-left: 20px;
+    display: inline-block;
+}
+
+#p6
+{
+    color: #800020;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    margin-left: 20px;
+    display: inline-block;
+}
+
+#p7
+{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    display: inline;
+    margin-left: 80px;
+}
+
+#p8
+{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    display: inline-block;
+    margin-left: 85px;
+}
+
+#p9
+{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    display: inline-block;
+    margin-left: 93px;
+}
+
+#Contact
+{
+    margin-top: 180px;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+    width: 40%;
+    margin-left: 10px;
+    border-radius: 30px 30px 30px;
+}
+
+#Contact:hover
+{
+    background-color: rgb(5, 45, 71);
+}
+
+#loc
+{
+    float: right;
+    margin-right: 20px;
+    width:700px;
+    height:450px;
+    margin-top: -230px;
+    border-radius: 30px 30px 30px;
+    
+}
+
+/*CSS Of Cars.html*/
+
+
+#sect3
+{
+   
+    margin-left: 90px;
+    margin-top: 10px;
+    border-style: hidden;
+}
+
+#gtr
+{
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    height: 170px;
+    margin-left: 10px;
+    width: 99.3%;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#imggtr
+{
+    border-radius: 30px 30px 30px;
+}
+
+#p1
+{
+    display: inline-block;
+    color: beige;
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 0px;
+    margin-left: 5px;
+    position: absolute;
+    border-style: hidden;
+    
+}
+
+#gtr:hover
+{
+    background-color: rgb(50, 45, 71);
+}
+
+#gtr
+{
+    border-style: hidden;
+    border-radius: 30px 30px 30px ;
+    background-color: rgb(25, 64, 86);
+    height: 170px;
+    margin-left: 10px;
+    width: 99.3%;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function:ease-in-out;
+    transition-property: all;
+}
+
+#imggtr
+{
+    border-radius: 30px 30px 30px;
+}
+
+#p1
+{
+    display: inline-block;
+    color: beige;
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 0px;
+    margin-left: 5px;
+    position: absolute;
+    border-style: hidden;
+    
+}
+
+#gtr:hover
+{
+    background-color: rgb(50, 45, 71);
+}
+
+#road
+{
+    display: inline-block;
+    width: 50px;
+    margin-bottom: 100px;
+    border-radius: 30px 30px 30px;
+}
+
+#kmh
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 360px;
+    padding: auto;
+}
+
+#fuel
+{
+    display: inline-block;
+    width: 50px;
+    margin-bottom: 98px;
+    border-radius: 30px 30px 30px;
+    margin-left: 100px;
+    width: 35px;
+}
+
+#essen
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 500px;
+    padding: auto;
+}
+
+#cal
+{
+    display: inline-block;
+    margin-bottom: 98px;
+    border-radius: 30px 30px 30px;
+    margin-left: 50px;
+    width: 35px;
+}
+
+#date
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 590px;
+    padding: auto;
+}
+
+#engine
+{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 100px;
+    border-radius: 30px 30px 30px;
+    margin-left: 60px;
+}
+
+#eng
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 690px;
+    padding: auto;
+}
+
+#automatic
+{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 102px;
+    border-radius: 30px 30px 30px;
+    margin-left: 40px;
+}
+
+#auto
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 780px;
+    padding: auto;
+}
+
+#hr1
+{
+    float: right;
+    margin-top: -80px;
+    width: 82.9%;
+    opacity: 0.5;
+}
+
+#price
+{
+    width: 190px;
+    float: right;
+    border-radius: 0px 0px 30px;
+    margin-top: -80px;
+    
+}
+
+#toyota
+{
+    border-radius: 30px 30px 30px;
+    width: 305px;
+}
+
+#automatic2
+{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 102px;
+    border-radius: 30px 30px 30px;
+    margin-left: 300px;
+}
+
+#auto2
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 1040px;
+    padding: auto;
+}
+
+#pricetoyota
+{
+    width: 160px;
+    border-radius: 0px 0px 30px;
+    float: right;
+    margin-top: -80px;
+    
+}
+
+#honda
+{
+    border-radius: 30px 30px 30px;
+    width: 305px;
+}
+
+#automatic3
+{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 102px;
+    border-radius: 30px 30px 30px;
+    margin-left: 200px;
+}
+
+#auto3
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 940px;
+    padding: auto;
+}
+
+#pricehonda
+{
+    width: 165px;
+    float: right;
+    margin-top: -80px;
+    border-radius: 0px 0px 30px;
+    
+}
+
+#kia
+{
+    border-radius: 30px 30px 30px;
+    width: 305px;
+}
+
+#pricekia
+{
+    width: 170px;
+    float: right;
+    margin-top: -80px;
+    border-radius: 0px 0px 30px;
+}
+
+#mercedes
+{
+    border-radius: 30px 30px 30px;
+    width: 305px;
+}
+
+#automatic4
+{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 102px;
+    border-radius: 30px 30px 30px;
+    margin-left: 100px;
+}
+
+#auto4
+{
+    font-size: 20px;
+    color: darkgrey;
+    position: absolute;
+    margin-top: -130px;
+    margin-left: 850px;
+    padding: auto;
+}
+
+#pricemercedes
+{
+    width: 180px;
+    float: right;
+    margin-top: -80px;
+    border-radius: 0px 0px 30px;
+}
+
+#thank
+{
+    border-style: hidden;
+    background-color: black;
+    height: 300px;
+    margin-top: 10px;
+    margin-left: 100px;
+    text-align: center;
+    
+}
+
+#thanks
+{
+    font-size: 40px;
+    color: orange;
+    margin-top: 70px;
+}
+
+#forwatching
+{
+    font-size: 40px;
+    color: white;
+}
+
